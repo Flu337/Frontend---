@@ -7,4 +7,7 @@ useHead({ title: 'Ответ в теме — Medical School' })
     <AppSidebar />
     <ForumTopicDesktop mode="editor" />
   </DesignStage>
+  <MobileShell>
+    <MobileThread mode="editor" />
+  </MobileShell>
 </template>

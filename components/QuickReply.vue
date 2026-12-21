@@ -38,7 +38,6 @@ function submit() {
       aria-label="Добавить ответ"
       autocomplete="off"
       @focus="expand"
-      @click="expand"
     >
     <button class="quick-reply__submit" type="submit">
       <span class="quick-reply__submit-label">Добавить ответ</span>

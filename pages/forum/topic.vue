@@ -7,4 +7,7 @@ useHead({ title: 'Тема форума — Medical School' })
     <AppSidebar />
     <ForumTopicDesktop mode="quick" />
   </DesignStage>
+  <MobileShell>
+    <MobileThread mode="quick" />
+  </MobileShell>
 </template>

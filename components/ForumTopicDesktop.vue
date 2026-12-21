@@ -139,6 +139,10 @@ onMounted(() => {
   height: 623px;
 }
 
+.forum-topic :deep(.back-header__title) {
+  transform: translateY(1px);
+}
+
 .thread-scrollbar {
   position: absolute;
   top: 133px;

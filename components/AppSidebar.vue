@@ -1,45 +1,15 @@
 <script setup lang="ts">
 import { nextTick, ref } from 'vue'
 import { PROFILE_NAME } from '~/data/content'
-
-interface MenuItem {
-  label: string
-  to?: string
-}
-
-const infoItems: MenuItem[] = [
-  { label: 'О школе', to: '/' },
-  { label: 'Правила' },
-  { label: 'Форум', to: '/forum' },
-  { label: 'Олимпиады' },
-]
-
-const taskItems: MenuItem[] = [
-  { label: 'Архив задач', to: '/tasks/archive' },
-  { label: 'Состояние системы', to: '/tasks/system' },
-  { label: 'Рейтинг' },
-  { label: 'Курсы' },
-]
-
-const methodItems: MenuItem[] = [
-  { label: 'Новичкам' },
-  { label: 'Статьи' },
-  { label: 'Ссылки' },
-  { label: 'Работа в системе' },
-]
+import { infoItems, methodItems, taskItems } from '~/data/navigation'
 
 const fullName = useState('profile-full-name', () => PROFILE_NAME)
 const draftName = ref('')
 const editing = ref(false)
 const nameInput = ref<HTMLInputElement | null>(null)
 
-async function toggleProfileEdit() {
-  if (editing.value) {
-    fullName.value = draftName.value.trim() || PROFILE_NAME
-    editing.value = false
-    return
-  }
-
+async function startProfileEdit() {
+  if (editing.value) return
   draftName.value = fullName.value
   editing.value = true
   await nextTick()
@@ -47,8 +17,23 @@ async function toggleProfileEdit() {
   nameInput.value?.select()
 }
 
+function saveProfile() {
+  if (!editing.value) return
+  fullName.value = draftName.value.trim() || PROFILE_NAME
+  editing.value = false
+}
+
 function cancelProfileEdit() {
   editing.value = false
+}
+
+function onProfileBlur() {
+  if (editing.value) saveProfile()
+}
+
+function onProfileButtonClick() {
+  if (editing.value) saveProfile()
+  else startProfileEdit()
 }
 </script>
 
@@ -71,15 +56,15 @@ function cancelProfileEdit() {
           type="text"
           aria-label="Имя профиля"
           maxlength="60"
-          @keydown.enter.prevent="toggleProfileEdit"
+          @keydown.enter.prevent="saveProfile"
           @keydown.esc.prevent="cancelProfileEdit"
-          @blur="toggleProfileEdit"
+          @blur="onProfileBlur"
         >
         <span v-else class="profile__name">{{ fullName }}</span>
         <img class="profile__gem" src="/icons/xp-gem.svg" width="21" height="31" alt="">
         <span class="profile__level">Ур. 1</span>
       </div>
-      <button class="profile__edit" type="button" @click="toggleProfileEdit">
+      <button class="profile__edit" type="button" @mousedown.prevent @click="onProfileButtonClick">
         <span class="profile__edit-label">{{ editing ? 'Сохранить' : 'Редактировать' }}</span>
       </button>
     </section>

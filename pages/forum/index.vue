@@ -18,6 +18,15 @@ useHead({ title: 'Форум — Medical School' })
       <div class="forum__scrollbar" aria-hidden="true" />
     </main>
   </DesignStage>
+
+  <MobileShell>
+    <section class="m-forum" aria-labelledby="m-forum-title">
+      <h1 id="m-forum-title" class="m-forum__title">Форум</h1>
+      <div class="m-forum__grid">
+        <MobileForumCard v-for="card in forumCards" :key="card.id" :card="card" />
+      </div>
+    </section>
+  </MobileShell>
 </template>
 
 <style scoped lang="scss">
@@ -68,5 +77,25 @@ useHead({ title: 'Форум — Medical School' })
   height: 175px;
   border-radius: 10px;
   background: var(--green);
+}
+
+.m-forum__title {
+  margin-bottom: 16px;
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+.m-forum__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 700px) {
+  .m-forum__grid {
+    gap: 16px;
+  }
 }
 </style>

@@ -41,7 +41,7 @@ const emit = defineEmits<{
         :class="{ 'is-active': props.filterActive }"
         type="button"
         :aria-pressed="props.filterActive"
-        :title="props.filterActive ? 'Показать все строки' : 'Показать строки без разбора'"
+        :title="props.filterActive ? 'Сбросить фильтр' : 'Применить фильтр'"
         aria-label="Фильтр строк"
         @click="emit('toggleFilter')"
       >
