@@ -1,0 +1,106 @@
+// Глобальные токены и базовые стили Medical School.
+// Точные размеры экранов задаются в компонентах на логическом холсте 1920×1080.
+:root {
+  --green: #4ba285;
+  --green-button: #6ebb91;
+  --green-button-shadow: rgba(110, 187, 145, 0.5);
+  --green-pale: #edf5f1;
+  --green-forum: rgba(218, 234, 225, 0.5);
+  --green-link: #b0d9cb;
+  --ink: #333333;
+  --black: #000000;
+  --muted: #a0a0a0;
+  --border: #b0b0b0;
+  --checkbox-border: #bddad0;
+  --white: #ffffff;
+  --font-main: 'Roboto', arial, sans-serif;
+  --font-link: 'Montserrat', 'Roboto', arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+.app-root {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--white);
+}
+
+::selection {
+  background: #cfe6dc;
+  color: var(--ink);
+}
+
+// Тонкая полоса фокуса только для клавиатурной навигации.
+:focus-visible {
+  outline: 2px solid #145c46;
+  outline-offset: 3px;
+}
+
+// На исходном холсте фокус не должен менять геометрию пиксель-в-пиксель.
+.artboard :focus:not(:focus-visible) {
+  outline: none;
+}

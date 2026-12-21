@@ -1,0 +1,30 @@
+{
+  "name": "medic-school",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Medical School — фронтенд сайта спортивной медицины на Nuxt 3",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "generate": "nuxt generate",
+    "check:types": "nuxt typecheck",
+    "test:visual": "node scripts/visual-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "nuxt": "^3.21.11",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "sass": "^1.93.0",
+    "vue-tsc": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
