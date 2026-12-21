@@ -2,11 +2,13 @@
 import { nextTick, ref } from 'vue'
 import { PROFILE_NAME } from '~/data/content'
 import { infoItems, methodItems, taskItems } from '~/data/navigation'
+import { useAssetUrl } from '~/utils/assets'
 
 const fullName = useState('profile-full-name', () => PROFILE_NAME)
 const draftName = ref('')
 const editing = ref(false)
 const nameInput = ref<HTMLInputElement | null>(null)
+const assetUrl = useAssetUrl()
 
 async function startProfileEdit() {
   if (editing.value) return
@@ -40,7 +42,7 @@ function onProfileButtonClick() {
 <template>
   <aside class="sidebar" aria-label="Навигация Medical School">
     <NuxtLink class="sidebar__logo" to="/" aria-label="Medical School — на главную">
-      <img class="sidebar__logo-mark" src="/icons/logo-mark.svg" width="32" height="32" alt="">
+      <img class="sidebar__logo-mark" :src="assetUrl('icons/logo-mark.svg')" width="32" height="32" alt="">
       <span class="sidebar__brand">Medical School</span>
     </NuxtLink>
 
@@ -61,7 +63,7 @@ function onProfileButtonClick() {
           @blur="onProfileBlur"
         >
         <span v-else class="profile__name">{{ fullName }}</span>
-        <img class="profile__gem" src="/icons/xp-gem.svg" width="21" height="31" alt="">
+        <img class="profile__gem" :src="assetUrl('icons/xp-gem.svg')" width="21" height="31" alt="">
         <span class="profile__level">Ур. 1</span>
       </div>
       <button class="profile__edit" type="button" @mousedown.prevent @click="onProfileButtonClick">

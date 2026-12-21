@@ -7,8 +7,10 @@ import {
   systemHeaders,
   systemRows,
 } from '~/data/content'
+import { useAssetUrl } from '~/utils/assets'
 
 useHead({ title: 'Состояние системы — Medical School' })
+const assetUrl = useAssetUrl()
 
 const query = ref('')
 const sortDirection = ref<'asc' | 'desc'>('asc')
@@ -94,7 +96,7 @@ const visibleRows = computed(() => {
 
       <div class="m-toolbar">
         <label class="m-search">
-          <img src="/icons/search.svg" width="18" height="18" alt="">
+          <img :src="assetUrl('icons/search.svg')" width="18" height="18" alt="">
           <input
             v-model="query"
             type="text"
@@ -112,12 +114,12 @@ const visibleRows = computed(() => {
           aria-label="Показать только ошибки"
           @click="onlyErrors = !onlyErrors"
         >
-          <img src="/icons/filter.svg" width="24" height="24" alt="">
+          <img :src="assetUrl('icons/filter.svg')" width="24" height="24" alt="">
         </button>
         <button class="m-toolbar__sort" type="button" @click="sortDirection = sortDirection === 'asc' ? 'desc' : 'asc'">
           <span>Тема</span>
           <img
-            src="/icons/chevron-down.svg"
+            :src="assetUrl('icons/chevron-down.svg')"
             width="18"
             height="18"
             alt=""

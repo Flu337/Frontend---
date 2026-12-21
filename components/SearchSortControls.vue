@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useAssetUrl } from '~/utils/assets'
+
 const props = withDefaults(
   defineProps<{
     variant: 'archive' | 'system'
@@ -12,6 +14,7 @@ const props = withDefaults(
 )
 
 const query = defineModel<string>('query', { default: '' })
+const assetUrl = useAssetUrl()
 
 const emit = defineEmits<{
   toggleFilter: []
@@ -22,7 +25,7 @@ const emit = defineEmits<{
 <template>
   <div class="table-controls" :class="`table-controls--${props.variant}`">
     <label class="table-search">
-      <img src="/icons/search.svg" width="18" height="18" alt="" aria-hidden="true">
+      <img :src="assetUrl('icons/search.svg')" width="18" height="18" alt="" aria-hidden="true">
       <input
         v-model="query"
         class="table-search__input"
@@ -45,7 +48,7 @@ const emit = defineEmits<{
         aria-label="Фильтр строк"
         @click="emit('toggleFilter')"
       >
-        <img src="/icons/filter.svg" width="24" height="24" alt="">
+        <img :src="assetUrl('icons/filter.svg')" width="24" height="24" alt="">
       </button>
       <button
         class="table-sort__label"
@@ -63,7 +66,7 @@ const emit = defineEmits<{
         @click="emit('toggleSort')"
       >
         <img
-          src="/icons/chevron-down.svg"
+          :src="assetUrl('icons/chevron-down.svg')"
           width="18"
           height="18"
           alt=""

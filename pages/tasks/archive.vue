@@ -8,8 +8,10 @@ import {
   archiveRows,
   type ArchiveTaskRow,
 } from '~/data/content'
+import { useAssetUrl } from '~/utils/assets'
 
 useHead({ title: 'Архив задач — Medical School' })
+const assetUrl = useAssetUrl()
 
 const query = ref('')
 const sortDirection = ref<'asc' | 'desc'>('asc')
@@ -107,7 +109,7 @@ function cellX(row: ArchiveTaskRow, column: number): number {
 
       <div class="m-toolbar">
         <label class="m-search">
-          <img src="/icons/search.svg" width="18" height="18" alt="">
+          <img :src="assetUrl('icons/search.svg')" width="18" height="18" alt="">
           <input
             v-model="query"
             type="text"
@@ -125,12 +127,12 @@ function cellX(row: ArchiveTaskRow, column: number): number {
           aria-label="Фильтр строк"
           @click="onlyWithoutReview = !onlyWithoutReview"
         >
-          <img src="/icons/filter.svg" width="24" height="24" alt="">
+          <img :src="assetUrl('icons/filter.svg')" width="24" height="24" alt="">
         </button>
         <button class="m-toolbar__sort" type="button" @click="sortDirection = sortDirection === 'asc' ? 'desc' : 'asc'">
           <span>Тема</span>
           <img
-            src="/icons/chevron-down.svg"
+            :src="assetUrl('icons/chevron-down.svg')"
             width="18"
             height="18"
             alt=""

@@ -8,6 +8,7 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "preview": "nuxt preview",
+    "preview:pages": "node scripts/preview-pages.mjs",
     "generate": "nuxt generate",
     "check:types": "nuxt typecheck",
     "test:e2e": "node scripts/e2e-check.mjs",

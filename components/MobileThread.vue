@@ -8,6 +8,7 @@ import {
   threadRootDate,
   threadRootParagraphs,
 } from '~/data/content'
+import { useAssetUrl } from '~/utils/assets'
 
 const props = defineProps<{
   mode: 'quick' | 'editor'
@@ -20,6 +21,7 @@ interface MobileReply {
 }
 
 const extraReplies = ref<MobileReply[]>([])
+const assetUrl = useAssetUrl()
 
 const replies = computed<MobileReply[]>(() => {
   const count = props.mode === 'quick' ? 3 : 2
@@ -79,7 +81,7 @@ async function addReply(text: string) {
         <img
           v-if="index === 0"
           class="m-thread__arrow"
-          src="/icons/reply-arrow.svg"
+          :src="assetUrl('icons/reply-arrow.svg')"
           width="20"
           height="20"
           alt=""

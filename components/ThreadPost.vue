@@ -6,6 +6,7 @@ import {
   threadRootDate,
   threadRootParagraphs,
 } from '~/data/content'
+import { useAssetUrl } from '~/utils/assets'
 
 const props = withDefaults(
   defineProps<{
@@ -24,6 +25,7 @@ const content = computed(() => {
   if (props.paragraphs) return props.paragraphs
   return props.variant === 'root' ? threadRootParagraphs : threadReplyParagraphs
 })
+const assetUrl = useAssetUrl()
 
 const timestamp = computed(() => {
   if (props.date) return props.date
@@ -56,7 +58,7 @@ const timestamp = computed(() => {
     <img
       v-if="props.variant === 'replyFirst'"
       class="thread-reply__arrow"
-      src="/icons/reply-arrow.svg"
+      :src="assetUrl('icons/reply-arrow.svg')"
       width="20"
       height="20"
       alt=""

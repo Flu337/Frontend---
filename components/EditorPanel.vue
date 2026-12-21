@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useAssetUrl } from '~/utils/assets'
 
 const emit = defineEmits<{
   submit: [text: string]
@@ -7,6 +8,7 @@ const emit = defineEmits<{
 
 const editor = ref<HTMLElement | null>(null)
 const text = ref('')
+const assetUrl = useAssetUrl()
 
 function updateText() {
   text.value = editor.value?.innerText.replace(/\u00a0/g, ' ').trim() ?? ''
@@ -30,7 +32,7 @@ function submit() {
 
     <img
       class="editor-panel__toolbar"
-      src="/images/editor-toolbar.png"
+      :src="assetUrl('images/editor-toolbar.png')"
       width="1036"
       height="93"
       alt=""

@@ -2,6 +2,7 @@
 import { nextTick, ref, watch } from 'vue'
 import { PROFILE_NAME } from '~/data/content'
 import { mobileSections } from '~/data/navigation'
+import { useAssetUrl } from '~/utils/assets'
 
 const open = ref(false)
 const route = useRoute()
@@ -9,6 +10,7 @@ const fullName = useState('profile-full-name', () => PROFILE_NAME)
 const draftName = ref('')
 const editing = ref(false)
 const nameInput = ref<HTMLInputElement | null>(null)
+const assetUrl = useAssetUrl()
 
 watch(
   () => route.fullPath,
@@ -47,7 +49,7 @@ function onEditButton() {
   <div class="mobile-shell" @keydown.esc="open = false">
     <header class="mobile-header">
       <NuxtLink class="mobile-header__brand" to="/" aria-label="Medical School — на главную">
-        <img src="/icons/logo-mark.svg" width="32" height="32" alt="">
+        <img :src="assetUrl('icons/logo-mark.svg')" width="32" height="32" alt="">
         <span>Medical School</span>
       </NuxtLink>
       <button

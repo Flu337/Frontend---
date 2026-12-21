@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { taskIntroParagraphs, taskOptions } from '~/data/content'
+import { useAssetUrl } from '~/utils/assets'
 
 useHead({ title: 'Задача — Medical School' })
+const assetUrl = useAssetUrl()
 
 const selected = ref(taskOptions.map(() => false))
 </script>
@@ -32,7 +34,11 @@ const selected = ref(taskOptions.map(() => false))
             type="checkbox"
             :name="`task-option-${index + 1}`"
           >
-          <span class="task-option__box" aria-hidden="true" />
+          <span
+            class="task-option__box"
+            :style="{ '--check-icon': `url(${assetUrl('icons/check.svg')})` }"
+            aria-hidden="true"
+          />
           <span class="task-option__label">{{ option }}</span>
         </label>
       </fieldset>
@@ -66,7 +72,11 @@ const selected = ref(taskOptions.map(() => false))
             type="checkbox"
             :name="`mobile-task-option-${index + 1}`"
           >
-          <span class="m-poll__box" aria-hidden="true" />
+          <span
+            class="m-poll__box"
+            :style="{ '--check-icon': `url(${assetUrl('icons/check.svg')})` }"
+            aria-hidden="true"
+          />
           <span class="m-poll__label">{{ option }}</span>
         </label>
       </fieldset>
@@ -188,7 +198,7 @@ const selected = ref(taskOptions.map(() => false))
 .task-option__native:checked + .task-option__box {
   border-color: var(--green);
   background-color: var(--green);
-  background-image: url('/icons/check.svg');
+  background-image: var(--check-icon);
   background-repeat: no-repeat;
   background-position: 3.167px 4.167px;
   background-size: 9.667px 7.167px;
@@ -323,7 +333,7 @@ const selected = ref(taskOptions.map(() => false))
 .m-poll__native:checked + .m-poll__box {
   border-color: var(--green);
   background-color: var(--green);
-  background-image: url('/icons/check.svg');
+  background-image: var(--check-icon);
   background-repeat: no-repeat;
   background-position: 3.167px 4.167px;
   background-size: 9.667px 7.167px;

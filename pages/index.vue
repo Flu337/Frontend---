@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { LOREM_PRIMARY, LOREM_SECONDARY } from '~/data/content'
+import { useAssetUrl } from '~/utils/assets'
 
 useHead({ title: 'О сайте Medical School' })
+const assetUrl = useAssetUrl()
 </script>
 
 <template>
@@ -18,7 +20,7 @@ useHead({ title: 'О сайте Medical School' })
         </div>
         <img
           class="about__illustration"
-          src="/images/medical-illustration.svg"
+          :src="assetUrl('images/medical-illustration.svg')"
           width="499"
           height="470"
           alt="Медицинские работники в масках: врач с чашкой Петри, исследователь с пробиркой и лаборант за микроскопом"
@@ -39,7 +41,7 @@ useHead({ title: 'О сайте Medical School' })
       </div>
       <img
         class="m-about__illustration"
-        src="/images/medical-illustration.svg"
+        :src="assetUrl('images/medical-illustration.svg')"
         width="499"
         height="470"
         alt="Медицинские работники в масках: врач с чашкой Петри, исследователь с пробиркой и лаборант за микроскопом"
